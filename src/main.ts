@@ -1,0 +1,15 @@
+import '@visuallyjs/browser-ui/css/visuallyjs.css';
+import './scada-hmi.css';
+import './layout.css';
+import { createDiagram, attachDiagramPalette, ControlsComponent, SvgExportComponent } from '@visuallyjs/browser-ui';
+import options from './diagram-options';
+import { attachInspector } from './inspector';
+import modelOptions from './model-options';
+const root = document.querySelector<HTMLElement>('#app')!;
+root.className = 'diagram-app';
+root.innerHTML = '<aside class="palette-pane"><div id="palette"></div></aside><section class="canvas-pane"><div id="canvas"></div><div id="controls"></div><div id="exports"></div></section><aside id="inspector"></aside>';
+const diagram = createDiagram(document.querySelector<HTMLElement>('#canvas')!, options as any, modelOptions);
+attachDiagramPalette(diagram, document.querySelector<HTMLElement>('#palette')!, { showLabels: true, iconSize: { width: 120, height: 120 } } as any);
+new ControlsComponent(document.querySelector<HTMLElement>('#controls')!, diagram.$ui);
+attachInspector(diagram, document.querySelector<HTMLElement>('#inspector')!, (options as any).edges?.propertyMappings ?? [], undefined);
+diagram.load({ url: '/dataset.json' });
